@@ -1,49 +1,94 @@
-#!/bin/bash
-# Wallpaper helper for Fedora Sway Atomic.
-# Expects wallpapers in $HOME/Pictures/wallpapers/Marske.
-# If swww is unavailable, the script exits cleanly without errors.
+#!/usr/bin/env bash
+# Fedora Sway wallpaper helper. Uses swww when available, with swaybg fallback.
+set -euo pipefail
 
 DIR="$HOME/Pictures/wallpapers/Marske"
 SYMLINK_PATH="$HOME/.config/scripts/current_wallpaper.jpg"
 TIMEOUT=2000
 
+notify() {
+    if command -v dunstify >/dev/null 2>&1; then
+        dunstify -u "$1" -t "$TIMEOUT" "$2" "$3"
+    fi
+}
+
 if [ ! -d "$DIR" ]; then
-    command -v dunstify >/dev/null 2>&1 && dunstify -u critical -t "$TIMEOUT" "Wallpaper Error" "Directory $DIR not found"
+    notify critical "Wallpaper Error" "Directory $DIR not found"
     exit 1
 fi
 
-if ! command -v swww >/dev/null 2>&1; then
-    command -v dunstify >/dev/null 2>&1 && dunstify -u low -t "$TIMEOUT" "Wallpaper" "swww is not installed"
+if ! command -v swww >/dev/null 2>&1 && ! command -v swaybg >/dev/null 2>&1; then
+    notify low "Wallpaper" "Install swww or swaybg to set wallpapers"
     exit 1
 fi
 
 MONITORS=$(swaymsg -t get_outputs | jq -r '.[] | .name')
-
 if [ -z "$MONITORS" ]; then
-    command -v dunstify >/dev/null 2>&1 && dunstify -u critical -t "$TIMEOUT" "Wallpaper Error" "No Sway outputs detected"
+    notify critical "Wallpaper Error" "No Sway outputs detected"
     exit 1
 fi
 
 pick_wallpaper() {
-    find "$DIR" -type f \( -name "*.jpg" -o -name "*.png" -o -name "*.jpeg" -o -name "*.gif" \) | shuf -n 1
+    find "$DIR" -type f \( -iname "*.jpg" -o -iname "*.png" -o -iname "*.jpeg" -o -iname "*.gif" \) -print0 |
+        shuf -z -n 1 |
+        tr -d '\0'
 }
 
-if [ "$1" == "--same" ]; then
+set_wallpaper() {
+    local image="$1"
+    local output="$2"
+
+    if command -v swww >/dev/null 2>&1; then
+        if ! swww query >/dev/null 2>&1; then
+            if ! command -v swww-daemon >/dev/null 2>&1; then
+                notify critical "Wallpaper Error" "swww is installed without swww-daemon"
+                return 1
+            fi
+            swww-daemon >/dev/null 2>&1 &
+            for _ in {1..20}; do
+                swww query >/dev/null 2>&1 && break
+                sleep 0.1
+            done
+        fi
+        swww img "$image" --outputs "$output" --transition-type random --transition-step 90 --transition-duration 1.2
+    else
+        swaybg -o "$output" -i "$image" -m fill >/dev/null 2>&1 &
+    fi
+}
+
+update_lock_wallpaper() {
+    mkdir -p "$(dirname "$SYMLINK_PATH")"
+    if [ -e "$SYMLINK_PATH" ] && [ ! -L "$SYMLINK_PATH" ]; then
+        notify low "Wallpaper" "Not replacing existing lock image at $SYMLINK_PATH"
+        return
+    fi
+    ln -sfn -- "$1" "$SYMLINK_PATH"
+}
+
+if ! command -v swww >/dev/null 2>&1; then
+    pkill -x swaybg >/dev/null 2>&1 || true
+fi
+
+if [ "${1:-}" = "--same" ]; then
     RANDOM_PIC=$(pick_wallpaper)
-    [ -z "$RANDOM_PIC" ] && exit 1
-    for MONITOR in $MONITORS; do
-        swww img "$RANDOM_PIC" --outputs "$MONITOR" --transition-type random --transition-step 90 --transition-duration 1.2
-    done
-    ln -sf "$RANDOM_PIC" "$SYMLINK_PATH"
-    chmod 644 "$RANDOM_PIC"
+    if [ -z "$RANDOM_PIC" ]; then
+        notify critical "Wallpaper Error" "No wallpapers found in $DIR"
+        exit 1
+    fi
+    while IFS= read -r MONITOR; do
+        set_wallpaper "$RANDOM_PIC" "$MONITOR" || exit 1
+    done <<< "$MONITORS"
+    update_lock_wallpaper "$RANDOM_PIC"
 else
-    for MONITOR in $MONITORS; do
+    while IFS= read -r MONITOR; do
         RANDOM_PIC=$(pick_wallpaper)
-        [ -z "$RANDOM_PIC" ] && continue
-        swww img "$RANDOM_PIC" --outputs "$MONITOR" --transition-type random --transition-step 90 --transition-duration 1.2
-        ln -sf "$RANDOM_PIC" "$SYMLINK_PATH"
-        chmod 644 "$RANDOM_PIC"
-    done
+        if [ -z "$RANDOM_PIC" ]; then
+            notify critical "Wallpaper Error" "No wallpapers found in $DIR"
+            exit 1
+        fi
+        set_wallpaper "$RANDOM_PIC" "$MONITOR" || exit 1
+        update_lock_wallpaper "$RANDOM_PIC"
+    done <<< "$MONITORS"
 fi
 
 if command -v dunstify >/dev/null 2>&1; then

@@ -1,15 +1,11 @@
-### --- Definitions ---
-# Pulls in $mod, $terminal, $browser, and environment setup.
-include definitions.fedora
-
 ### --- Windows & Apps ---
 bindsym $mod+F fullscreen
 bindsym $mod+Shift+F fullscreen global
 
 bindsym $mod+Return exec $terminal
 bindsym $mod+B exec $browser
-bindsym $mod+I exec $browser --new-window https://gemini.google.com
-bindsym $mod+G exec $browser --new-window https://www.github.com
+bindsym $mod+I exec xdg-open https://gemini.google.com
+bindsym $mod+G exec xdg-open https://www.github.com
 
 bindsym $mod+Q kill
 bindsym $mod+E exec $fileManager
@@ -22,16 +18,15 @@ focus_follows_mouse yes
 ### --- Clipboard ---
 # Requires cliphist + wl-clipboard.
 bindsym $mod+Shift+D exec cliphist wipe && dunstify -u low "Clipboard" "History Cleared"
-bindsym $mod+V exec cliphist list | wofi -d | cliphist decode | wl-copy
+bindsym $mod+V exec cliphist list | wofi --dmenu --style ~/.config/wofi/style.css | cliphist decode | wl-copy
 
 ### --- Lock ---
 # Uses the standard Fedora swaylock binary (no swaylock-effects options).
 bindsym $mod+Control+Q exec sh -c 'lockimg=~/.config/scripts/current_wallpaper.jpg; [ -f "$lockimg" ] && swaylock -i "$lockimg" --clock --indicator --show-failed-attempts || swaylock --clock --indicator --show-failed-attempts'
 
 ### --- Wallpapers ---
-# Only binds the keys if swww is installed. If swww is missing, nothing happens.
-bindsym $mod+Control+W exec sh -c 'command -v random_wallpaper.fedora >/dev/null 2>&1 && random_wallpaper.fedora --same || true'
-bindsym $mod+Alt+W exec sh -c 'command -v random_wallpaper.fedora >/dev/null 2>&1 && random_wallpaper.fedora || true'
+bindsym $mod+Control+W exec ~/.config/scripts/random_wallpaper.fedora --same
+bindsym $mod+Alt+W exec ~/.config/scripts/random_wallpaper.fedora
 
 ### --- Screenshots ---
 # Fedora ships grimshot, which wraps grim + slurp + jq. If grimshot is

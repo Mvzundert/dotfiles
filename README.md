@@ -95,6 +95,32 @@ Config lives in `tools/nvim/`. Uses Neovim 0.12+ native features:
 - **Applications** — `tools/wayland/applications/` — desktop entries and app overrides
 - **Services** — `tools/wayland/services/` — systemd user service files
 
+### Fedora Atomic (Sway)
+The Fedora-specific Sway profile uses Fedora's packaged configuration layering,
+so it does not replace `~/.config/sway/config`. After Sway and its dependencies
+are available on the system, run:
+
+```bash
+./tools/wayland/install-fedora.sh
+sway --validate --verbose
+```
+
+The helper backs up existing files before linking the Fedora Sway, Waybar,
+Wofi, Dunst, Kanshi, and helper-script configs. It does not install packages.
+It also leaves an existing `~/.config/sway/config` untouched; ensure that file
+still loads Fedora's `config.d` snippets. Review `~/.config/kanshi/config` for
+your monitor identifiers. A starter
+dependency list is in `tools/wayland/fedora-packages.txt`; install the missing
+packages from that list with:
+
+```bash
+rpm-ostree install $(grep -Ev '^[[:space:]]*(#|$)' tools/wayland/fedora-packages.txt)
+```
+
+Then reboot into the new deployment. The Sway overlay uses `swaybg` as a
+wallpaper fallback when `swww` is unavailable. Waybar's icon glyphs expect a
+Nerd Font; JetBrainsMono Nerd Font is the repo's recommended font.
+
 ## Scripts
 Handy utilities in `tools/scripts/`:
 - `idle.sh` — Caffeine toggle (supports Hyprland & Sway)

@@ -1,0 +1,22 @@
+# Core dependencies referenced by the Fedora Sway overlay.
+sway
+sway-config-fedora
+waybar
+wofi
+dunst
+kanshi
+swaylock
+swayidle
+cliphist
+wl-clipboard
+grim
+slurp
+jq
+brightnessctl
+kitty
+xdg-utils
+swaybg
+pavucontrol
+papirus-icon-theme-dark
+pulseaudio-utils
+wireplumber

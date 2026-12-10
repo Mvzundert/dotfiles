@@ -1,19 +1,10 @@
-### Fedora Sway Atomic safe user configuration
+### Fedora Sway Atomic user configuration overlay
 #
-# Purpose: A minimal, non-destructive overlay that works with the default
-# Fedora Sway Atomic setup (sway-config-fedora). It avoids duplicating
-# services that Fedora already starts (Waybar, swayidle, PolicyKit,
-# XDG autostart) and avoids Arch-only packages/commands (swaylock-effects,
-# swww, autotiling).
+# Install this as ~/.config/sway/config.d/99-dotfiles.conf, not as
+# ~/.config/sway/config. Fedora's main config loads its packaged layered
+# configuration, including Waybar and swayidle startup.
 #
-# Installation:
-#   mkdir -p ~/.config/sway
-#   ln -s /path/to/this/repo/tools/wayland/sway/config.fedora ~/.config/sway/config
-#   # Keep your other overlays in ~/.config/sway/config.d/
-#
-# If you want to override Fedora defaults, place files in
-# ~/.config/sway/config.d/ with the SAME names as those in
-# /usr/share/sway/config.d/.
+# Install via tools/wayland/install-fedora.sh.
 #
 # Validate before reloading:
 #   sway --validate --verbose
@@ -35,17 +26,9 @@ smart_gaps on
 gaps inner 5
 gaps outer 0
 
-# Fedora's default config already starts Waybar via /usr/share/sway/config.d/90-bar.conf.
-# If you want to use your own Waybar config instead, create:
-#   ~/.config/sway/config.d/90-bar.conf
-# ...or simply disable the bar here and start Waybar yourself below.
-bar {
-    swaybar_command /usr/bin/true
-}
-
 ### --- Startup (one-time only) ---
 # Only start user-specific services that Fedora does NOT already start.
-# Do NOT duplicate nm-applet, PolicyKit, kanshi, waybar, or swayidle here.
+# Do NOT duplicate nm-applet, PolicyKit, kanshi, Waybar, or swayidle here.
 exec {
     # Clipboard history daemon. Requires: cliphist, wl-clipboard
     sh -c 'command -v cliphist >/dev/null 2>&1 && wl-paste --type text --watch cliphist store'
@@ -59,10 +42,12 @@ exec {
 }
 
 ### --- Startup (refreshed on reload) ---
-# Keep this section minimal. Waybar/Kanshi/Dunst are intentionally left out
-# because Fedora's default configuration starts them.
+# Keep this section minimal. Fedora's configuration starts Waybar and Kanshi.
 exec_always {
     # Make sure the Wayland environment is exported to systemd/D-Bus.
     dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
     systemctl --user import-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR
+
+    # Start Dunst only when it is not already running.
+    sh -c 'pgrep -x dunst >/dev/null 2>&1 || dunst'
 }
