@@ -52,6 +52,33 @@ else
 fi
 
 #=======================================
+#========= Python launcher =============
+#=======================================
+LOCAL_BIN="$HOME/.local/bin"
+PYTHON_LINK="$LOCAL_BIN/python"
+PYTHON3_LAUNCHER="$LOCAL_BIN/python3"
+if [ -x "$PYTHON3_LAUNCHER" ]; then
+	if [ -L "$PYTHON_LINK" ] && [ "$(readlink "$PYTHON_LINK")" = "python3" ]; then
+		echo "~/.local/bin/python already links to python3 — skipping"
+	else
+		if [ -e "$PYTHON_LINK" ] || [ -L "$PYTHON_LINK" ]; then
+			PYTHON_BACKUP="$PYTHON_LINK.bak"
+			BACKUP_INDEX=1
+			while [ -e "$PYTHON_BACKUP" ] || [ -L "$PYTHON_BACKUP" ]; do
+				PYTHON_BACKUP="$PYTHON_LINK.bak.$BACKUP_INDEX"
+				BACKUP_INDEX=$((BACKUP_INDEX + 1))
+			done
+			mv "$PYTHON_LINK" "$PYTHON_BACKUP"
+			echo "Backed up existing python launcher to $PYTHON_BACKUP"
+		fi
+		ln -s python3 "$PYTHON_LINK"
+		echo "Linked ~/.local/bin/python -> python3"
+	fi
+else
+	echo "~/.local/bin/python3 launcher not found — skipping python link"
+fi
+
+#=======================================
 #========= Fish ========================
 #=======================================
 FISH_DIR="$HOME/.config/fish"
