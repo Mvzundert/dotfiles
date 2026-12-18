@@ -78,7 +78,7 @@ Config lives in `tools/nvim/`. Uses Neovim 0.12+ native features:
 - **LSP**: `vim.lsp.config()` / `vim.lsp.enable()` with mason for binary management
 - **Treesitter**: native `vim.treesitter.ensure_installed`
 - **Inline completion**: native `vim.lsp.inline_completion.enable()`
-- **Plugins**: blink.cmp (completion), conform.nvim (format), snacks.nvim (picker/zen/terminal), gitsigns.nvim, noice.nvim, which-key.nvim, bufferline.nvim, oil.nvim, trouble.nvim, todo-comments.nvim, markview.nvim, cloak.nvim, mini.nvim, friendly-snippets, tokyonight.nvim (theme)
+- **Plugins**: blink.cmp (completion), conform.nvim (format), snacks.nvim (picker/zen/terminal), gitsigns.nvim, noice.nvim, which-key.nvim, bufferline.nvim, oil.nvim, trouble.nvim, todo-comments.nvim, markview.nvim, cloak.nvim, mini.nvim, friendly-snippets, Everforest, tokyonight.nvim (themes)
 
 # Tools
 

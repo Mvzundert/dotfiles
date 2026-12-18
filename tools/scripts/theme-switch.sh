@@ -10,7 +10,7 @@ DOOM_CONFIG_DIR="$HOME/.config/doom"
 # -------------------------------------------------------------------
 usage() {
     echo "Usage: theme-switch.sh <theme>"
-    echo "  themes: gruvbox | doom-one | tokyonight"
+    echo "  themes: gruvbox | doom-one | tokyonight | everforest"
     exit 1
 }
 
@@ -18,7 +18,7 @@ usage() {
 # Parse argument
 # -------------------------------------------------------------------
 THEME="${1:-}"
-if [[ ! "$THEME" =~ ^(gruvbox|doom-one|tokyonight)$ ]]; then
+if [[ ! "$THEME" =~ ^(gruvbox|doom-one|tokyonight|everforest)$ ]]; then
     usage
 fi
 
@@ -36,6 +36,7 @@ kitty_switch() {
     local kitty_theme="$1"
     case "$1" in
         gruvbox) kitty_theme="gruvbox-dark" ;;
+        everforest) kitty_theme="forest" ;;
     esac
     local theme_file="$KITTY_DIR/$kitty_theme.conf"
     local current="$KITTY_DIR/current-theme.conf"
@@ -70,6 +71,7 @@ nvim_switch() {
         gruvbox)   nvim_colorscheme="gruvbox" ;;
         doom-one)  nvim_colorscheme="doom-one" ;;
         tokyonight) nvim_colorscheme="tokyonight" ;;
+        everforest) nvim_colorscheme="everforest" ;;
     esac
 
     echo "vim.cmd.colorscheme '$nvim_colorscheme'" > "$theme_file"
@@ -86,6 +88,11 @@ nvim_switch() {
 # Bat — syntax highlighter
 # -------------------------------------------------------------------
 bat_switch() {
+    if [[ "$1" == "everforest" ]]; then
+        echo "   bat: no Everforest mapping, leaving unchanged"
+        return
+    fi
+
     local bat_theme
     case "$1" in
         gruvbox)   bat_theme="gruvbox" ;;
@@ -107,6 +114,11 @@ bat_switch() {
 # Doom Emacs
 # -------------------------------------------------------------------
 doom_switch() {
+    if [[ "$1" == "everforest" ]]; then
+        echo "   doom-emacs: no Everforest mapping, leaving unchanged"
+        return
+    fi
+
     local doom_theme_file="$DOOM_CONFIG_DIR/current-theme.el"
     if [[ ! -d "$DOOM_CONFIG_DIR" ]]; then
         echo "   doom-emacs: config dir not found, skipping"

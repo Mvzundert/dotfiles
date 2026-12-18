@@ -193,8 +193,8 @@ fi
 
 THEME_NVIM="$DOTFILES/tools/nvim"
 if [ ! -f "$THEME_NVIM/current-theme.lua" ]; then
-    echo "vim.cmd.colorscheme 'tokyonight'" > "$THEME_NVIM/current-theme.lua"
-    echo "Neovim: created default current-theme.lua (tokyonight)"
+    echo "vim.cmd.colorscheme 'everforest'" > "$THEME_NVIM/current-theme.lua"
+    echo "Neovim: created default current-theme.lua (everforest)"
 else
     echo "Neovim: current-theme.lua already exists — skipping"
 fi

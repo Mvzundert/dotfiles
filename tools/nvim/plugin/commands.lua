@@ -4,6 +4,7 @@ local cmd = vim.cmd
 local api = vim.api
 local diagnostic = vim.diagnostic
 
+require('ui.themes.everforest')
 dofile(vim.fn.stdpath('config') .. '/current-theme.lua')
 
 cmd.hi 'Comment gui=none'

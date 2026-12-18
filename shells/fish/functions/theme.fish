@@ -1,6 +1,6 @@
 function theme --description "Switch dotfiles theme (kitty, nvim, bat, doom-emacs)"
     if test (count $argv) -eq 0
-        echo "Usage: theme <gruvbox|doom-one|tokyonight>"
+        echo "Usage: theme <gruvbox|doom-one|tokyonight|everforest>"
         echo ""
         echo "Current themes:"
         test -f ~/.config/nvim/current-theme.lua && echo "  nvim:   "(cat ~/.config/nvim/current-theme.lua | string match -r "'([^']+)'")
