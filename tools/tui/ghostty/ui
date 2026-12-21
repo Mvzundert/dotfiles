@@ -1,9 +1,28 @@
 # Disable the prompt for confirmation when closing a window.
 confirm-close-surface=false
 
-# Theme for Dark and Light
-# theme = Vague
-theme = TokyoNight
+# Everforest Dark Hard, matching the Kitty palette.
+background = #272e33
+foreground = #d3c6aa
+cursor-color = #d3c6aa
+selection-background = #464e53
+selection-foreground = #9da9a0
+palette = 0=#343f44
+palette = 1=#e67e80
+palette = 2=#a7c080
+palette = 3=#dbbc7f
+palette = 4=#7fbbb3
+palette = 5=#d699b6
+palette = 6=#83c092
+palette = 7=#859289
+palette = 8=#868d80
+palette = 9=#e67e80
+palette = 10=#a7c080
+palette = 11=#dbbc7f
+palette = 12=#7fbbb3
+palette = 13=#d699b6
+palette = 14=#83c092
+palette = 15=#9da9a0
 
 # Background opacity and blur radius
 # background-opacity=0.9

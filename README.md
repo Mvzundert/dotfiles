@@ -104,7 +104,7 @@ Handy utilities in `tools/scripts/`:
 - `cosmic-clip.sh` — COSMIC clipboard helper + systemd service
 - `laptoplid.sh` — Laptop lid action handler
 - `sddm-setup.sh` — SDDM display manager setup
-- `theme-switch.sh` — Switch between light/dark themes
+- `theme-switch.sh` — Switch themes across supported applications
 - `install-treesitter-parsers.sh` — Install Neovim Treesitter parsers
 - `*.fedora` variants — Fedora-specific versions of `idle`, `powermenu`, and `random_wallpaper`
 

@@ -86,34 +86,8 @@ config.window_padding = {
 -- segment_smoothness = 0.0,
 -- }
 
--- We detect which mode (dark or light) the system is in and swap style accordingly
-function Get_appearance()
-	if wezterm.gui then
-		return wezterm.gui.get_appearance()
-	end
-	return "Dark"
-end
-
-function Scheme_for_appearance(appearance)
-	if appearance:find("Dark") then
-		-- Opacity of the window background, don't go higher then 1.0
-		config.window_background_opacity = 0.8
-
-		-- Add blur on macos
-		config.macos_window_background_blur = 20
-
-		return "catppuccin-mocha"
-	else
-		-- Opacity of the window background, don't go higher then 1.0
-		config.window_background_opacity = 0.8
-
-		-- Add blur on macos
-		config.macos_window_background_blur = 20
-		return "catppuccin-latte"
-	end
-end
-
-config.color_scheme = Scheme_for_appearance(Get_appearance())
+config.window_background_opacity = 0.8
+config.macos_window_background_blur = 20
 
 -- Path to background image, must be full path
 -- config.window_background_image = "/full/path/to/image"
@@ -149,17 +123,44 @@ config.tab_bar_at_bottom = true
 
 -- Enable the tab bar, retro style
 config.colors = {
+	foreground = "#d3c6aa",
+	background = "#272e33",
+	cursor_bg = "#d3c6aa",
+	cursor_border = "#d3c6aa",
+	cursor_fg = "#2e383c",
+	selection_bg = "#464e53",
+	selection_fg = "#9da9a0",
+	ansi = {
+		"#343f44",
+		"#e67e80",
+		"#a7c080",
+		"#dbbc7f",
+		"#7fbbb3",
+		"#d699b6",
+		"#83c092",
+		"#859289",
+	},
+	brights = {
+		"#868d80",
+		"#e67e80",
+		"#a7c080",
+		"#dbbc7f",
+		"#7fbbb3",
+		"#d699b6",
+		"#83c092",
+		"#9da9a0",
+	},
 	tab_bar = {
 		-- The color of the strip that goes along the top of the window
 		-- (does not apply when fancy tab bar is in use)
-		background = "#0b0022",
+		background = "#272e33",
 
 		-- The active tab is the one that has focus in the window
 		active_tab = {
 			-- The color of the background area for the tab
-			bg_color = "#2b2042",
+			bg_color = "#2e383c",
 			-- The color of the text for the tab
-			fg_color = "#c0c0c0",
+			fg_color = "#d3c6aa",
 
 			-- Specify whether you want "Half", "Normal" or "Bold" intensity for the
 			-- label shown for this tab.
@@ -182,8 +183,8 @@ config.colors = {
 
 		-- Inactive tabs are the tabs that do not have focus
 		inactive_tab = {
-			bg_color = "#1b1032",
-			fg_color = "#808080",
+			bg_color = "#374145",
+			fg_color = "#9da9a0",
 
 			-- The same options that were listed under the `active_tab` section above
 			-- can also be used for `inactive_tab`.
@@ -192,8 +193,8 @@ config.colors = {
 		-- You can configure some alternate styling when the mouse pointer
 		-- moves over inactive tabs
 		inactive_tab_hover = {
-			bg_color = "#3b3052",
-			fg_color = "#909090",
+			bg_color = "#464e53",
+			fg_color = "#d3c6aa",
 			italic = true,
 
 			-- The same options that were listed under the `active_tab` section above
@@ -202,8 +203,8 @@ config.colors = {
 
 		-- The new tab button that let you create new tabs
 		new_tab = {
-			bg_color = "#1b1032",
-			fg_color = "#808080",
+			bg_color = "#374145",
+			fg_color = "#9da9a0",
 
 			-- The same options that were listed under the `active_tab` section above
 			-- can also be used for `new_tab`.
@@ -212,8 +213,8 @@ config.colors = {
 		-- You can configure some alternate styling when the mouse pointer
 		-- moves over the new tab button
 		new_tab_hover = {
-			bg_color = "#3b3052",
-			fg_color = "#909090",
+			bg_color = "#464e53",
+			fg_color = "#d3c6aa",
 			italic = true,
 
 			-- The same options that were listed under the `active_tab` section above

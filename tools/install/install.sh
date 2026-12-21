@@ -165,7 +165,7 @@ TMUX_FILE="$HOME/.tmux.conf"
 if [ ! -L "$TMUX_FILE" ]; then
 	[ -f "$TMUX_FILE" ] && mv "$TMUX_FILE" "$TMUX_FILE.bak"
 	echo "Symlinking .tmux.conf"
-	ln -s "$DOTFILES/tools/multiplex/tmux/.tmux.conf" "$TMUX_FILE"
+	ln -s "$DOTFILES/tools/multiplex/tmux/tmux.conf" "$TMUX_FILE"
 else
 	echo ".tmux.conf already linked — skipping"
 fi
@@ -183,10 +183,18 @@ echo '.... have been installed!'
 echo ""
 echo "Setting up theme defaults..."
 
+THEME_TMUX="$DOTFILES/tools/multiplex/tmux/config/themes"
+if [ ! -f "$THEME_TMUX/current-theme.conf" ]; then
+    cp "$THEME_TMUX/everforest.conf" "$THEME_TMUX/current-theme.conf"
+    echo "Tmux: created default current-theme.conf (everforest)"
+else
+    echo "Tmux: current-theme.conf already exists — skipping"
+fi
+
 THEME_KITTY="$DOTFILES/tools/tui/kitty"
 if [ ! -f "$THEME_KITTY/current-theme.conf" ]; then
-    cp "$THEME_KITTY/tokyonight.conf" "$THEME_KITTY/current-theme.conf"
-    echo "Kitty: created default current-theme.conf (tokyo night)"
+    cp "$THEME_KITTY/everforest.conf" "$THEME_KITTY/current-theme.conf"
+    echo "Kitty: created default current-theme.conf (Everforest)"
 else
     echo "Kitty: current-theme.conf already exists — skipping"
 fi

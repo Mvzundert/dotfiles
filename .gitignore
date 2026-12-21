@@ -67,6 +67,7 @@ tools/nvim/nvim-pack-lock.json
 
 # --- Theme state files (switched at runtime, not version-controlled) ---
 tools/tui/kitty/current-theme.conf
+tools/multiplex/tmux/config/themes/current-theme.conf
 tools/nvim/current-theme.lua
 tools/doom-emacs/current-theme.el
 shells/fish/conf.d/theme_bat.fish

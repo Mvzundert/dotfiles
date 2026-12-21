@@ -1,4 +1,4 @@
-function theme --description "Switch dotfiles theme (kitty, nvim, bat, doom-emacs)"
+function theme --description "Switch dotfiles theme (kitty, tmux, nvim, bat, doom-emacs)"
     if test (count $argv) -eq 0
         echo "Usage: theme <gruvbox|doom-one|tokyonight|everforest>"
         echo ""

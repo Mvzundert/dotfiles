@@ -4,6 +4,8 @@ set -euo pipefail
 KITTY_DIR="$HOME/.config/kitty"
 NVIM_DIR="$HOME/.config/nvim"
 DOOM_CONFIG_DIR="$HOME/.config/doom"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+TMUX_THEME_DIR="$(cd -- "$SCRIPT_DIR/../multiplex/tmux/config/themes" && pwd)"
 
 # -------------------------------------------------------------------
 # Helpers
@@ -22,7 +24,7 @@ if [[ ! "$THEME" =~ ^(gruvbox|doom-one|tokyonight|everforest)$ ]]; then
     usage
 fi
 
-echo "==> Switching everything to $THEME …"
+echo "==> Switching supported configs to $THEME …"
 
 # -------------------------------------------------------------------
 # Kitty — terminal emulator
@@ -36,7 +38,7 @@ kitty_switch() {
     local kitty_theme="$1"
     case "$1" in
         gruvbox) kitty_theme="gruvbox-dark" ;;
-        everforest) kitty_theme="forest" ;;
+        everforest) kitty_theme="everforest" ;;
     esac
     local theme_file="$KITTY_DIR/$kitty_theme.conf"
     local current="$KITTY_DIR/current-theme.conf"
@@ -52,6 +54,35 @@ kitty_switch() {
     if command -v kitty &>/dev/null && kitty @ ls &>/dev/null 2>&1; then
         kitty @ set-colors --all -c "$current" 2>/dev/null || true
         echo "   kitty: hot-reloaded all windows"
+    fi
+}
+
+# -------------------------------------------------------------------
+# Tmux — terminal multiplexer
+# -------------------------------------------------------------------
+tmux_switch() {
+    local tmux_theme
+    case "$1" in
+        everforest|tokyonight) tmux_theme="$1" ;;
+        *)
+            echo "   tmux: no $1 theme mapping, leaving unchanged"
+            return
+            ;;
+    esac
+
+    local theme_file="$TMUX_THEME_DIR/$tmux_theme.conf"
+    local current="$TMUX_THEME_DIR/current-theme.conf"
+    if [[ ! -f "$theme_file" ]]; then
+        echo "   tmux: WARNING — $theme_file not found, skipping"
+        return
+    fi
+
+    cp "$theme_file" "$current"
+    echo "   tmux: current-theme.conf -> $tmux_theme"
+
+    if command -v tmux &>/dev/null && tmux display-message -p '#S' &>/dev/null; then
+        tmux source-file "$current" 2>/dev/null || true
+        echo "   tmux: theme reloaded"
     fi
 }
 
@@ -140,8 +171,9 @@ doom_switch() {
 # Run all
 # -------------------------------------------------------------------
 kitty_switch "$THEME"
+tmux_switch "$THEME"
 nvim_switch "$THEME"
 bat_switch "$THEME"
 doom_switch "$THEME"
 
-echo "==> Done. Switched to $THEME."
+echo "==> Done. Applied $THEME where supported."
